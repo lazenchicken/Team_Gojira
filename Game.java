@@ -190,9 +190,9 @@ public class Game {
 
 	// Determine winner
 	public int getWinner() {
-		// Count both players' board cards + remaining cards in hands
-		int player1Count = countOwnedCards(1) + player1.getHandSize();
-		int player2Count = countOwnedCards(2) + player2.getHandSize();
+		// Count both players' board cards
+		int player1Count = countOwnedCards(1);
+		int player2Count = countOwnedCards(2);
 
 		// Return 1 or 2 for winner
 		if (player1Count > player2Count) {
