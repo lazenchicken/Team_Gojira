@@ -1,7 +1,8 @@
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.io.IOException;
+import java.util.Scanner;
 
 public class Game {
 
@@ -29,10 +30,64 @@ public class Game {
 		dealCards(cards);
 		// Set Player 1 as current player
 		currentPlayer = player1;
-		// Start turn loop
-		// Stop when board is full
-		// Display winner
+		// Start turn loop, stop when the board is full
+		Scanner scanner = new Scanner(System.in);
+		while (!board.isFull()) {
+			board.printBoard();
+			System.out.println(currentPlayer.getName());
+			currentPlayer.showHand();
 
+			int cardIndex = -1;
+			while (true) {
+				System.out.print("Which card would you like to use? (0-4)");
+				if (scanner.hasNextInt()) {
+					cardIndex = scanner.nextInt();
+					break;
+				} else {
+					System.out.println("Please enter a number from 0 to 4.");
+					scanner.next();
+				}
+			}
+
+			int row = -1;
+			while (true) {
+				System.out.print("Which row would you like to place the card?(0-2)");
+				if (scanner.hasNextInt()) {
+					row = scanner.nextInt();
+					break;
+				} else {
+					System.out.println("Please enter a number from 0 to 2.");
+					scanner.next();
+				}
+			}
+			int col = -1;
+			while (true) {
+				System.out.print("Which row would you like to place the card?(0-2)");
+				if (scanner.hasNextInt()) {
+					col = scanner.nextInt();
+					break;
+				} else {
+					System.out.println("Please enter a number from 0 to 2.");
+					scanner.next();
+				}
+			}
+
+			boolean vaild = takeTurn(cardIndex, row, col);
+			if (vaild == false) {
+				System.out.println("That was an invalid move, try again!");
+			}
+
+		}
+		// Display winner
+		board.printBoard();
+		int winner = getWinner();
+		if (winner == 1) {
+			System.out.println("Congrats! Player 1 won!");
+		} else if (winner == 2) {
+			System.out.println("Congrats! Player 2 won!");
+		} else {
+			System.out.println("It was a tie!");
+		}
 	}
 
 	// Randomly distribute 5 cards to each player
@@ -63,38 +118,74 @@ public class Game {
 	// TODO: Handle player's turn
 	public boolean takeTurn(int cardIndex, int row, int col) {
 		// Validate card index
+		if (cardIndex < 0 || cardIndex >= currentPlayer.getHandSize()) {
+			return false;
+		}
 		// Get selected card from current player
-		// Attempt placement using Board.placeCard()
-		// If invalid, return false
-		// Remove card from player's hand
-		// Apply capture rules
-		// Switch turns if board isn't full
-		// Return true if successful
+		Card card = currentPlayer.getCard(cardIndex);
 
-		return false;
+		// Attempt placement using Board.placeCard()
+		Boolean placeCard = board.placeCard(card, currentPlayer.getId(), row, col);
+
+		// If invalid, return false
+		if (placeCard == false) {
+			return false;
+		}
+
+		// Remove card from player's hand
+		currentPlayer.playCard(cardIndex);
+
+		// Apply capture rules
+		CaptureRules.applyCaptures(board, row, col, currentPlayer.getId());
+		// Switch turns if board isn't full
+		if (board.isFull() == false) {
+			switchTurn();
+		}
+		// Return true if successful
+		return true;
 	}
 
 	// Alternate current player
 	public void switchTurn() {
-		// Switch between player1 and player2
+		if (currentPlayer == player1) {
+			currentPlayer = player2;
+		} else {
+			currentPlayer = player1;
+		}
 
 	}
 
 	// Count cards owned on the board
 	public int countOwnedCards(int playerId) {
 		// Check all nine board cells
-		// Count cards matching playerId
-
-		return 0;
+		int count = 0;
+		for (int row = 0; row < 3; row++) {
+			for (int col = 0; col < 3; col++) {
+				PlacedCard currentCard = board.getCell(row, col);
+				// Count cards matching playerId
+				if (currentCard != null && currentCard.getOwnerId() == playerId) {
+					count++;
+				}
+			}
+		}
+		return count;
 	}
 
 	// Determine winner
 	public int getWinner() {
-		// Count both players' board cards
-		// Include remaining cards in players' hands
-		// Return 1 or 2 for winner
-		// Return 0 for a tie
+		// Count both players' board cards + remaining cards in hands
+		int player1Count = countOwnedCards(1) + player1.getHandSize();
+		int player2Count = countOwnedCards(2) + player2.getHandSize();
 
-		return 0;
+		// Return 1 or 2 for winner
+		if (player1Count > player2Count) {
+			return 1;
+		} else if (player1Count < player2Count) {
+			return 2;
+		}
+		// Return 0 for a tie
+		else {
+			return 0;
+		}
 	}
 }
