@@ -55,7 +55,7 @@ public class Game {
 		}
 	}
 
-	// TODO: Return current player
+	// Returns current player
 	public Player getCurrentPlayer() {
 		return currentPlayer;
 	}
