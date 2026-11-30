@@ -62,7 +62,7 @@ public class Game {
 			}
 			int col = -1;
 			while (true) {
-				System.out.print("Which row would you like to place the card?(0-2)");
+				System.out.print("Which column would you like to place the card?(0-2)");
 				if (scanner.hasNextInt()) {
 					col = scanner.nextInt();
 					break;
