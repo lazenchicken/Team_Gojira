@@ -37,35 +37,52 @@ public class Game {
 			System.out.println(currentPlayer.getName());
 			currentPlayer.showHand();
 
-			int cardIndex = -1;
+				int cardIndex = -1;
 			while (true) {
-				System.out.print("Which card would you like to use? (0-4)");
+				System.out.print("Which card would you like to use? (0-" + (currentPlayer.getHandSize() - 1) + "): ");
 				if (scanner.hasNextInt()) {
-					cardIndex = scanner.nextInt();
-					break;
+					int input = scanner.nextInt();
+					if (input <= (currentPlayer.getHandSize() - 1) && input >= 0) {
+						cardIndex = input;
+						break;
+					} else {
+						System.out
+								.println("Please enter a number from 0 to " + (currentPlayer.getHandSize() - 1) + ".");
+					}
 				} else {
-					System.out.println("Please enter a number from 0 to 4.");
+					System.out.println("Please enter a number from 0 to " + (currentPlayer.getHandSize() - 1) + ".");
 					scanner.next();
 				}
 			}
 
 			int row = -1;
 			while (true) {
-				System.out.print("Which row would you like to place the card?(0-2)");
+				System.out.print("Which row would you like to place the card?(0-2): ");
 				if (scanner.hasNextInt()) {
-					row = scanner.nextInt();
-					break;
+					int input = scanner.nextInt();
+					if (input <= 2 && input >= 0) {
+						row = input;
+						break;
+					} else {
+						System.out.println("Please enter a number from 0 to 2.");
+					}
 				} else {
 					System.out.println("Please enter a number from 0 to 2.");
 					scanner.next();
 				}
 			}
+
 			int col = -1;
 			while (true) {
-				System.out.print("Which column would you like to place the card?(0-2)");
+				System.out.print("Which column would you like to place the card?(0-2): ");
 				if (scanner.hasNextInt()) {
-					col = scanner.nextInt();
-					break;
+					int input = scanner.nextInt();
+					if (input <= 2 && input >= 0) {
+						col = input;
+						break;
+					} else {
+						System.out.println("Please enter a number from 0 to 2.");
+					}
 				} else {
 					System.out.println("Please enter a number from 0 to 2.");
 					scanner.next();
@@ -115,7 +132,7 @@ public class Game {
 		return currentPlayer;
 	}
 
-	// TODO: Handle player's turn
+	// Handle player's turn
 	public boolean takeTurn(int cardIndex, int row, int col) {
 		// Validate card index
 		if (cardIndex < 0 || cardIndex >= currentPlayer.getHandSize()) {
