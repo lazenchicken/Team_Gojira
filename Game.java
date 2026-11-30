@@ -35,13 +35,24 @@ public class Game {
 
 	}
 
-	// TODO: Randomly distribute 5 cards to each player
+	// Randomly distribute 5 cards to each player
 	private void dealCards(ArrayList<Card> cards) {
-		// Copy card list
 		// Check that at least 10 cards exist
+		if (cards == null || cards.size() < 10) {
+			System.out.println("You need at least 10 cards!");
+			return;
+		}
+		// Copy card list
+		ArrayList<Card> copyCards = new ArrayList<>(cards);
 		// Shuffle using Collections.shuffle()
+		Collections.shuffle(copyCards);
 		// add 5 cards to each player's hand
-
+		for (int i = 0; i < 5; i++) {
+			player1.addCard(copyCards.get(0));
+			copyCards.remove(0);
+			player2.addCard(copyCards.get(0));
+			copyCards.remove(0);
+		}
 	}
 
 	// TODO: Return current player
