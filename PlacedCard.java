@@ -1,28 +1,27 @@
-public class PlacedCard{
-private Card card;
-private int ownerId;
+public class PlacedCard {
+	private Card card;
+	private int ownerId;
 
-//constructor
-  
+	// constructor
+	public PlacedCard(Card card, int ownerId) {
+		this.card = card;
+		this.ownerId = ownerId;
+	}
 
-//PlacedCard
-   public PlacedCard(Card card, int ownerId) {
-        //Assign card and ownerId
-     
-   }
+	// get card
+	public Card getCard() {
+		return card;
+	}
 
-//get card
-  public Card getCard() {
-    
-  }
-//getOwnerId
-    public int getOwnerId() {
-      
-    }
+	// getOwnerId
+	public int getOwnerId() {
+		return ownerId;
+	}
 
-//change ownership if card captured
+	// change ownership if card captured
+	// setOwnerId
+	public void setOwnerId(int ownerId) {
+		this.ownerId = ownerId;
+	}
 
-//setOwnerId
-  public void setOwnerId(int ownerId) {
-    }
 }
