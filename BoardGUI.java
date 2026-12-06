@@ -228,7 +228,7 @@ public class BoardGUI extends JFrame {
             dragPoint = null;
             hoverCell = null;
             refresh();
-            setStatus(game.getCurrentPlayer().getName() + "'s Turn — Click or Drag a Card");
+            setStatus("Coin Flip.... " +game.getCurrentPlayer().getName() + " goes first! — Click or Drag a Card");
             screenLayout.show(mainContainer, SCREEN_GAME);
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this,
